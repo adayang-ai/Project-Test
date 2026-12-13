@@ -286,7 +286,7 @@
     },
     {
       "name": "澳洲野花小門",
-      "location": "Brisbane CBD",
+      "location": "140 Elizabeth St",
       "photo": "assets/door-15.jpg",
       "new": true,
       "fix": {
@@ -300,7 +300,7 @@
         ]
       },
       "desc": "白色門框和扇形門楣，配上一扇天藍色的門，四周手繪了一整圈像瓦拉塔、佛塔樹、蘭花這類澳洲原生花，色彩超繽紛。",
-      "hint": "數數看有幾種花"
+      "hint": "在 Albert Lane 這側的入口"
     },
     {
       "name": "雙門排屋",
