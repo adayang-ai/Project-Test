@@ -172,7 +172,7 @@ h2 b{font-family:'Montserrat','Noto TC';color:var(--yellow);}
 <div class="snow"></div>
 <div class="wrap">
   <div class="pin">${PIN}${esc(e.area)}</div>
-  <h2><b>${esc(o.heading[0])}</b> ${esc(o.heading[1])}</h2>
+  <h2><b>${esc(o.heading[0])}</b>${esc(o.heading[1])}</h2>
   <div class="grid">${doors.map((d, i) => `<div class="t" style="background-image:url('${framed(d)}');background-position:50% 50%"><i>${String(i + 1).padStart(2, '0')}</i>${d.new ? HAT : ''}</div>`).join('')}</div>
   ${doors.some((d) => d.new) ? `<div class="legend">${HAT}戴聖誕帽的是今年新門</div>` : ''}
   <div class="cta">${esc(o.cta)}</div>
