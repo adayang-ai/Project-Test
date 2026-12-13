@@ -7,7 +7,7 @@
       "找小門，",
       "順便收集聖誕樹"
     ],
-    "sub": "跟著我在布里斯本 CBD 散步半天"
+    "sub": "我在布里斯本 CBD 散步的半天"
   },
   "stops": [
     {
@@ -17,7 +17,7 @@
       "location": "Queen Street Mall",
       "title": "胡桃鉗守門",
       "desc": "Queen Street Mall 的入口拱門纏滿綠葉和紅金銀色的球，旁邊站著一尊比人還高的胡桃鉗士兵，紅色鼓形底座超吸睛。",
-      "hint": "Mall 裡還有另一尊胡桃鉗，07 號小門就在它腳下"
+      "hint": "Mall 裡另一尊胡桃鉗腳下藏著 07 號門"
     },
     {
       "id": "qp",
@@ -27,7 +27,7 @@
       "location": "Queens Plaza",
       "title": "金銀精品聖誕樹",
       "desc": "精品百貨中庭裡一棵細長的聖誕樹，從上到下掛滿金、銀、白三色的球，坐在一圈金色底座上，整棵閃閃發亮。",
-      "hint": "就在一樓中庭，抬頭就看得到"
+      "hint": "在一樓中庭，抬頭就看到了"
     },
     {
       "id": "optus",
@@ -45,7 +45,7 @@
       "pos": "50% 50%",
       "location": "Queen Street Mall",
       "title": "遊客中心拿地圖",
-      "desc": "認紅色直立的 REGENT 招牌，下方就是 Brisbane Visitor Information & Booking Centre，可以來問聖誕小門的紙本尋寶地圖。",
+      "desc": "紅色直立的 REGENT 招牌下面就是遊客中心（Brisbane Visitor Information & Booking Centre），聖誕小門的紙本尋寶地圖在這裡拿得到。",
       "hint": "花台旁邊那棵小樹也很應景"
     },
     {
@@ -64,7 +64,7 @@
       "location": "Queen Street",
       "title": "路上的小發現",
       "desc": "牆上這座鋁雕叫 The Banker，是雕塑家 Leonard Shillam 1970 年的作品，代表「銀行家和他們支持的產業」，兩旁的柱子象徵銀行業的穩固。",
-      "hint": "要抬頭看牆面才找得到"
+      "hint": "抬頭看牆面才發現它"
     },
     {
       "id": "coffee",
@@ -72,7 +72,7 @@
       "pos": "50% 72%",
       "location": "Brisbane CBD",
       "title": "中場休息看地圖",
-      "desc": "走累了就找間星巴克坐下來，點杯冰拿鐵，把尋寶地圖攤開，看看還有哪幾扇門沒找到。",
+      "desc": "走累了，在星巴克點杯冰拿鐵坐一下，把尋寶地圖攤開，看看還剩哪幾扇門沒找到。",
       "hint": "地圖上的紅點就是小門"
     },
     {
@@ -83,7 +83,7 @@
       "location": "King George Square",
       "title": "最大棵的聖誕樹",
       "desc": "市政廳前的大聖誕樹掛滿紅蝴蝶結、金星星和拐杖糖。旁邊的大銅像底座下，就藏著我最後找到的第 16 扇門！",
-      "hint": "找找袋鼠銅像，小門就在旁邊",
+      "hint": "小門就在袋鼠銅像旁邊",
       "inset": {
         "photo": "assets/door16-inset.jpg",
         "pos": "50% 50%",
@@ -121,7 +121,7 @@
         "盤煎餃"
       ]
     ],
-    "note": "16 扇小門的完整介紹在上一篇",
-    "cta": "收藏起來，聖誕節前去走一圈！"
+    "note": "16 扇小門的完整紀錄在上一篇",
+    "cta": "今年的聖誕散步，紀錄完成 ✓"
   }
 }

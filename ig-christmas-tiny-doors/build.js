@@ -67,7 +67,7 @@ h1{margin-top:4px;font-family:'Noto TC';font-weight:900;font-size:112px;line-hei
   <div class="eyebrow">${esc(e.eyebrow)}</div>
   <h1>${e.title.map(esc).join('')}</h1>
   <div class="date">${esc(e.dates)}</div>
-  <div class="pill" style="text-shadow:none">${esc(e.price)}</div>
+  ${e.price ? `<div class="pill" style="text-shadow:none">${esc(e.price)}</div>` : ''}
 </div>`;
 
 const overview = (o, e) => `
@@ -91,7 +91,7 @@ h2{margin-top:30px;font-family:'Noto TC';font-weight:900;font-size:104px;line-he
   <div class="pin">${PIN}${esc(e.area)}</div>
   <h2>${esc(o.heading)}</h2>
   <div class="rows">${o.rows.map(([k, v]) => `<div class="row"><div class="k">${esc(k)}</div><div class="v">${esc(v).replace('{hat}', `<span class="ihat">${HAT}</span>`)}</div></div>`).join('')}</div>
-  <div class="foot"><span>CHRISTMAS TINY DOORS</span><span>往右滑看小門 →</span></div>
+  <div class="foot"><span>CHRISTMAS TINY DOORS</span><span>往右滑看我找到的門 →</span></div>
 </div>`;
 
 const door = (d, i) => `
@@ -117,7 +117,7 @@ ${visual(d)}
 <div class="text">
   <div class="titlerow"><h2 class="shadow">${esc(d.name)}</h2>${d.new ? NEW_BADGE : ''}</div>
   <p class="desc">${esc(d.desc)}</p>
-  ${d.hint ? `<div class="hint">🔍 ${esc(d.hint)}</div>` : ''}
+  ${d.hint ? `<div class="hint">✏️ ${esc(d.hint)}</div>` : ''}
 </div>`;
 
 const journey = (j, e) => {

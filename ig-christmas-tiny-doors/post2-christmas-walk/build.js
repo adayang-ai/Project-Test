@@ -111,7 +111,7 @@ ${s.inset ? `<div class="inset"><div class="ph" style="background-image:url('${u
 <div class="text">
   <div class="titlerow"><h2 class="shadow">${esc(s.title)}</h2>${s.tree ? `<span class="tag">${TREE}聖誕樹</span>` : ''}</div>
   <p class="desc">${esc(s.desc)}</p>
-  ${s.hint ? `<div class="hint">🔍 ${esc(s.hint)}</div>` : ''}
+  ${s.hint ? `<div class="hint">✏️ ${esc(s.hint)}</div>` : ''}
 </div>`;
 
 const outro = (o) => `
