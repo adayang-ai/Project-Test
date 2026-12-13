@@ -4,7 +4,8 @@
 
 ## 新增或修改小門
 1. 把小門照片放進 `assets/`（直式或方形，主體放中間）。
-2. 在 `slides.json` 的 `doors` 加一筆：`name`、`location`、`photo`、`focus`、`desc`、`hint`。
-3. 執行 `node build.js`，`output/` 會重新產生全部圖片。
+2. 在 `slides.json` 的 `doors` 加一筆：`name`、`location`、`photo`、`fix`、`desc`、`hint`。
+3. 執行 `python3 prepare.py`（需要 `pip install opencv-python-headless`），把照片轉正、校正透視並排好位置，存到 `assets/framed/`。
+4. 執行 `node build.js`，`output/` 會重新產生全部圖片。
 
-`focus` 控制照片的垂直取景（0＝最上、100＝最下），主體被文字擋住時調這個值。
+`fix` 是照片校正設定：`rotate` 轉正角度（正值＝照片往逆時針歪）、`keystone` 透視校正角度（正值＝門上寬下窄）、`bbox` 門在原圖的範圍 `[左, 上, 右, 下]`，門會整扇縮放進畫面不被切到。照片太窄時加 `"fill": "blur"`，兩側用模糊背景補，不用鏡像。

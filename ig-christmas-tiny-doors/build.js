@@ -37,8 +37,9 @@ body{font-family:'Montserrat','Noto TC',sans-serif;color:#fff;background:var(--i
 
 const PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>`;
 
-const visual = (d) =>
-  `<div class="visual" style="background-image:url('${fileUrl(d.photo)}');background-position:50% ${d.focus ?? 50}%"></div>`;
+// photos are straightened and framed by prepare.py into assets/framed/
+const framed = (d) => fileUrl(d.photo.replace('assets/', 'assets/framed/'));
+const visual = (d) => `<div class="visual" style="background-image:url('${framed(d)}');background-position:center"></div>`;
 
 // ---------- slide templates ----------
 const cover = (e) => `
@@ -86,7 +87,7 @@ const door = (d, i) => `
 <style>
 .visual{position:absolute;left:0;top:0;width:${W}px;height:1090px;background-size:cover;background-repeat:no-repeat;}
 .topfade{position:absolute;left:0;right:0;top:0;height:240px;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0));}
-.botfade{position:absolute;left:0;right:0;top:820px;height:280px;background:linear-gradient(180deg,rgba(20,20,20,0),var(--ink) 92%);}
+.botfade{position:absolute;left:0;right:0;top:930px;height:165px;background:linear-gradient(180deg,rgba(20,20,20,0),var(--ink) 95%);}
 .head{position:absolute;left:80px;right:80px;top:56px;display:flex;justify-content:space-between;align-items:center;}
 .pin{font-size:30px;}
 .num{font-weight:900;font-size:26px;letter-spacing:2px;background:var(--yellow);color:var(--ink);padding:12px 22px;border-radius:999px;}
@@ -125,7 +126,7 @@ h2 b{font-family:'Montserrat','Noto TC';color:var(--yellow);}
 <div class="wrap">
   <div class="pin">${PIN}${esc(e.area)}</div>
   <h2><b>${esc(o.heading[0])}</b> ${esc(o.heading[1])}</h2>
-  <div class="grid">${doors.map((d, i) => `<div class="t" style="background-image:url('${fileUrl(d.photo)}');background-position:50% ${d.thumbFocus ?? d.focus ?? 50}%"><i>${String(i + 1).padStart(2, '0')}</i></div>`).join('')}</div>
+  <div class="grid">${doors.map((d, i) => `<div class="t" style="background-image:url('${framed(d)}');background-position:50% 50%"><i>${String(i + 1).padStart(2, '0')}</i></div>`).join('')}</div>
   <div class="cta">${esc(o.cta)}</div>
 </div>`;
 
