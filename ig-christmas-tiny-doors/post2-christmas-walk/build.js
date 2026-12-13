@@ -1,4 +1,4 @@
-// Post 2: CBD Christmas walk (tiny doors + Christmas trees). 1080x1440 slides from slides.json.
+// Post 2: CBD Christmas walk (Christmas street scenes; only the kangaroo stop shows a tiny door). 1080x1440 slides from slides.json.
 // Usage (from ig-christmas-tiny-doors/): NODE_PATH=$(npm root -g) node post2-christmas-walk/build.js
 const fs = require('fs');
 const path = require('path');
