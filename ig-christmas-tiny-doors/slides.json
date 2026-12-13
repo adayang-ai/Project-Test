@@ -40,6 +40,7 @@
       "name": "和平之門",
       "location": "Brisbane CBD",
       "photo": "assets/door-03.jpg",
+      "new": true,
       "fix": {"rotate": -1.9, "keystone": 0.3, "bbox": [459, 837, 1154, 1638]},
       "desc": "圓拱木門的門框綴滿銀色葉片，再圍上一圈木珠，門中央的綠色圓窗是一個和平符號，在灰色石牆前特別亮眼。",
       "hint": "圓窗裡藏了一個符號，看出來了嗎？"
@@ -48,7 +49,6 @@
       "name": "尖拱雙開木門",
       "location": "Brisbane CBD",
       "photo": "assets/door-04.jpg",
-      "new": true,
       "fix": {"rotate": -0.4, "keystone": 0, "bbox": [383, 706, 1159, 1653]},
       "desc": "像教堂一樣的尖拱石框，配上兩扇深色木門和金色門環。拱頂掛著一圈綴滿紅色果子的綠色彩帶，古典又有聖誕氣氛。",
       "hint": "兩個門環，其中一個掛了小裝飾"
