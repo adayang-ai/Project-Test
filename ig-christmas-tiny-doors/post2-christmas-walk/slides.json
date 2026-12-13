@@ -1,0 +1,128 @@
+{
+  "cover": {
+    "photo": "assets/kgs-tree.jpg",
+    "pos": "50% 30%",
+    "eyebrow": "Christmas in Brisbane 2026",
+    "title": [
+      "找小門，",
+      "順便收集聖誕樹"
+    ],
+    "sub": "跟著我在布里斯本 CBD 散步一整天",
+    "pill": "全程免費 · 11,248 步"
+  },
+  "stops": [
+    {
+      "id": "arch",
+      "photo": "assets/mall-arch.jpg",
+      "pos": "50% 62%",
+      "location": "Queen Street Mall",
+      "title": "胡桃鉗守門",
+      "desc": "Queen Street Mall 的入口拱門纏滿綠葉和紅金銀色的球，旁邊站著一尊比人還高的胡桃鉗士兵，紅色鼓形底座超吸睛。",
+      "hint": "Mall 裡還有另一尊胡桃鉗，07 號小門就在它腳下"
+    },
+    {
+      "id": "qp",
+      "photo": "assets/qp-tree.jpg",
+      "pos": "50% 28%",
+      "tree": true,
+      "location": "Queens Plaza",
+      "title": "金銀精品聖誕樹",
+      "desc": "精品百貨中庭裡一棵細長的聖誕樹，從上到下掛滿金、銀、白三色的球，坐在一圈金色底座上，整棵閃閃發亮。",
+      "hint": "就在一樓中庭，抬頭就看得到"
+    },
+    {
+      "id": "optus",
+      "photo": "assets/optus-tree.jpg",
+      "pos": "50% 42%",
+      "tree": true,
+      "location": "Brisbane CBD",
+      "title": "藍金配色聖誕樹",
+      "desc": "不走紅綠路線！電信門市門口的聖誕樹用藍色和金色的彩帶、球，樹下堆著同樣藍黃配色的大禮物盒。",
+      "hint": "連樓梯扶手都纏滿了花圈"
+    },
+    {
+      "id": "regent",
+      "photo": "assets/regent.jpg",
+      "pos": "50% 50%",
+      "location": "Queen Street Mall",
+      "title": "遊客中心拿地圖",
+      "desc": "認紅色直立的 REGENT 招牌，下方就是 Brisbane Visitor Information & Booking Centre，可以來問聖誕小門的紙本尋寶地圖。",
+      "hint": "花台旁邊那棵小樹也很應景"
+    },
+    {
+      "id": "gyoza",
+      "photo": "assets/gyoza.jpg",
+      "pos": "50% 58%",
+      "location": "Harajuku Gyoza · Albert Lane",
+      "title": "午餐吃日式煎餃",
+      "desc": "走到一半先補充體力！煎餃底部煎得金黃酥脆，盤子是超可愛的日本娃娃圖案，仔細看最下面還藏了一顆餃子小人。",
+      "hint": "141 Queen St，Albert Lane 這側"
+    },
+    {
+      "id": "banker",
+      "photo": "assets/banker.jpg",
+      "pos": "50% 45%",
+      "location": "Queen Street",
+      "title": "路上的小發現",
+      "desc": "牆上這座鋁雕叫 The Banker，是雕塑家 Leonard Shillam 1970 年的作品，代表「銀行家和他們支持的產業」，兩旁的柱子象徵銀行業的穩固。",
+      "hint": "要抬頭看牆面才找得到"
+    },
+    {
+      "id": "coffee",
+      "photo": "assets/map-coffee.jpg",
+      "pos": "50% 72%",
+      "location": "Brisbane CBD",
+      "title": "中場休息看地圖",
+      "desc": "走累了就找間星巴克坐下來，點杯冰拿鐵，把尋寶地圖攤開，看看還有哪幾扇門沒找到。",
+      "hint": "地圖上的紅點就是小門"
+    },
+    {
+      "id": "kgs",
+      "photo": "assets/kgs-tree.jpg",
+      "pos": "50% 22%",
+      "tree": true,
+      "location": "King George Square",
+      "title": "最大棵的聖誕樹",
+      "desc": "市政廳前的大聖誕樹掛滿紅蝴蝶結、金星星和拐杖糖。旁邊的大銅像底座下，就藏著我最後找到的第 16 扇門！",
+      "hint": "找找袋鼠銅像，小門就在旁邊",
+      "inset": {
+        "photo": "assets/door16-inset.jpg",
+        "pos": "50% 50%",
+        "zoom": 100,
+        "caption": "第 16 扇門 ✓"
+      }
+    },
+    {
+      "id": "church",
+      "photo": "assets/church.jpg",
+      "pos": "50% 25%",
+      "location": "Albert Street",
+      "title": "紅磚尖塔教堂",
+      "desc": "就在 King George Square 旁邊，夾在玻璃高樓中間的紅磚哥德式教堂，尖塔超顯眼，路燈上也掛著聖誕旗幟。",
+      "hint": "Albert Street Uniting Church"
+    }
+  ],
+  "outro": {
+    "heading": [
+      "今天走了",
+      "11,248",
+      "步"
+    ],
+    "stats": [
+      [
+        "16",
+        "扇聖誕小門"
+      ],
+      [
+        "3",
+        "棵聖誕樹"
+      ],
+      [
+        "1",
+        "盤煎餃"
+      ]
+    ],
+    "note": "16 扇小門的完整介紹在上一篇",
+    "cta": "收藏起來，聖誕節前去走一圈！"
+  }
+}

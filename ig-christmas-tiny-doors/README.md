@@ -11,3 +11,8 @@
 `fix` 是照片校正設定：`rotate` 轉正角度（正值＝照片往逆時針歪）、`keystone` 透視校正角度（正值＝門上寬下窄）、`bbox` 門在原圖的範圍 `[左, 上, 右, 下]`，門會整扇縮放進畫面不被切到。照片太窄時加 `"fill": "blur"`，兩側用模糊背景補，不用鏡像。
 
 今年的新門在那一筆加上 `"new": true`，標題旁會出現戴聖誕帽的紅色「NEW」標籤，結尾合集的縮圖也會戴上聖誕帽並出現說明。
+
+## Post 2: CBD Christmas walk (`post2-christmas-walk/`)
+Nine stops (trees, the visitor centre, lunch, public art), a route slide and a closing slide.
+Edit `post2-christmas-walk/slides.json` (`pos` sets the photo crop; `tree: true` adds the tree tag;
+`inset` adds a polaroid), then run `NODE_PATH=$(npm root -g) node post2-christmas-walk/build.js`.

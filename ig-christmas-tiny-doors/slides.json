@@ -304,7 +304,7 @@
     },
     {
       "name": "雙門排屋",
-      "location": "Brisbane CBD",
+      "location": "King George Square",
       "photo": "assets/door-16.jpg",
       "fix": {
         "rotate": 0.65,
@@ -317,7 +317,7 @@
         ]
       },
       "desc": "米黃色的連棟門面並排著一綠一粉兩扇門，各有自己的台階、玻璃楣窗和黃銅信箱，像一條迷你版的歐式街道。",
-      "hint": "一次兩扇門，一綠一粉"
+      "hint": "在袋鼠銅像旁的大雕像底座腳下"
     }
   ],
   "outro": {
