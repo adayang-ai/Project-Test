@@ -43,26 +43,27 @@ const visual = (d) =>
 // ---------- slide templates ----------
 const cover = (e) => `
 <style>
-.bg{position:absolute;left:0;right:0;bottom:0;height:960px;background:url('${fileUrl('assets/cover-raw.jpg')}') center bottom/cover;}
-.fade{position:absolute;inset:0;background:linear-gradient(180deg,#140b08 0%,#140b08 33%,rgba(20,11,8,.6) 42%,rgba(20,11,8,.25) 52%,rgba(20,11,8,0) 60%);}
+.bg{position:absolute;inset:0;background:url('${fileUrl('assets/cover.jpg')}') center bottom/cover;}
+.fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.45) 25%,rgba(0,0,0,0) 40%);}
 .wrap{position:absolute;left:80px;right:80px;top:96px;}
 .eyebrow{margin-top:34px;font-weight:800;font-size:30px;letter-spacing:6px;text-transform:uppercase;color:rgba(255,255,255,.85);}
-h1{margin-top:6px;font-family:'Noto TC';font-weight:900;font-size:140px;line-height:1.08;letter-spacing:4px;}
-.date{margin-top:26px;font-family:'Montserrat','Noto TC';font-weight:900;font-size:38px;color:var(--yellow);}
-.pill{margin-top:30px;}
+h1{margin-top:4px;font-family:'Noto TC';font-weight:900;font-size:112px;line-height:1.15;letter-spacing:2px;white-space:nowrap;}
+.date{margin-top:14px;font-family:'Montserrat','Noto TC';font-weight:900;font-size:38px;color:var(--yellow);}
+.pill{margin-top:24px;}
 </style>
 <div class="bg"></div><div class="fade"></div>
 <div class="wrap shadow">
   <div class="pin">${PIN}${esc(e.area)}</div>
   <div class="eyebrow">${esc(e.eyebrow)}</div>
-  <h1>${e.title.map(esc).join('<br>')}</h1>
+  <h1>${e.title.map(esc).join('')}</h1>
   <div class="date">${esc(e.dates)}</div>
   <div class="pill" style="text-shadow:none">${esc(e.price)}</div>
 </div>`;
 
 const overview = (o, e) => `
 <style>
-body{background:var(--green);}
+body{background:var(--green) url('${fileUrl(o.bgPhoto)}') center/cover;}
+body::before{content:'';position:absolute;inset:0;background:rgba(10,48,37,.9);}
 .wrap{position:absolute;inset:96px 80px 80px;}
 h2{margin-top:30px;font-family:'Noto TC';font-weight:900;font-size:104px;line-height:1.1;}
 .rows{margin-top:70px;display:flex;flex-direction:column;gap:50px;}
@@ -106,25 +107,25 @@ ${visual(d)}
   ${d.hint ? `<div class="hint">🔍 ${esc(d.hint)}</div>` : ''}
 </div>`;
 
-const outro = (o, e) => `
+const outro = (o, e, doors) => `
 <style>
 body{background:var(--red);}
-.wrap{position:absolute;inset:96px 80px 80px;}
-h2{margin-top:30px;font-family:'Noto TC';font-weight:900;line-height:1.1;}
-h2 .big{display:block;font-family:'Montserrat','Noto TC';font-size:150px;color:var(--yellow);}
-h2 .sub{display:block;font-size:92px;}
-ol{margin-top:90px;list-style:none;display:flex;flex-direction:column;gap:52px;}
-li{display:flex;gap:26px;align-items:flex-start;font-family:'Noto TC';font-weight:700;font-size:40px;line-height:1.45;}
-li i{flex:none;font-style:normal;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--red);font-family:'Montserrat';
-  font-weight:900;font-size:30px;display:flex;align-items:center;justify-content:center;margin-top:-2px;}
+.wrap{position:absolute;inset:80px 80px 64px;}
+h2{margin-top:22px;font-family:'Noto TC';font-weight:900;font-size:76px;line-height:1.1;}
+h2 b{font-family:'Montserrat','Noto TC';color:var(--yellow);}
+.grid{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.t{position:relative;aspect-ratio:1;border-radius:18px;background-size:cover;background-repeat:no-repeat;
+  box-shadow:0 0 0 3px rgba(255,255,255,.9);}
+.t i{position:absolute;left:10px;top:10px;font-style:normal;background:var(--yellow);color:var(--ink);font-family:'Montserrat';
+  font-weight:900;font-size:20px;padding:4px 10px;border-radius:999px;}
 .cta{position:absolute;left:0;right:0;bottom:0;text-align:center;background:var(--yellow);color:var(--ink);
-  font-family:'Noto TC';font-weight:900;font-size:36px;padding:30px 0;border-radius:24px;}
+  font-family:'Noto TC';font-weight:900;font-size:36px;padding:28px 0;border-radius:24px;}
 </style>
 <div class="snow"></div>
 <div class="wrap">
   <div class="pin">${PIN}${esc(e.area)}</div>
-  <h2><span class="big">${esc(o.heading[0])}</span><span class="sub">${esc(o.heading[1])}</span></h2>
-  <ol>${o.tips.map((t, i) => `<li><i>${i + 1}</i><span>${esc(t)}</span></li>`).join('')}</ol>
+  <h2><b>${esc(o.heading[0])}</b> ${esc(o.heading[1])}</h2>
+  <div class="grid">${doors.map((d, i) => `<div class="t" style="background-image:url('${fileUrl(d.photo)}');background-position:50% ${d.thumbFocus ?? d.focus ?? 50}%"><i>${String(i + 1).padStart(2, '0')}</i></div>`).join('')}</div>
   <div class="cta">${esc(o.cta)}</div>
 </div>`;
 
@@ -133,7 +134,7 @@ li i{flex:none;font-style:normal;width:58px;height:58px;border-radius:50%;backgr
     ['01-cover', cover(data.event)],
     ['02-overview', overview(data.overview, data.event)],
     ...data.doors.map((d, i) => [`${String(i + 3).padStart(2, '0')}-door-${String(i + 1).padStart(2, '0')}`, door(d, i)]),
-    [`${String(data.doors.length + 3).padStart(2, '0')}-tips`, outro(data.outro, data.event)],
+    [`${String(data.doors.length + 3).padStart(2, '0')}-collection`, outro(data.outro, data.event, data.doors)],
   ];
   const outDir = path.join(ROOT, 'output');
   fs.rmSync(outDir, { recursive: true, force: true });
