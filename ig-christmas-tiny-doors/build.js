@@ -120,6 +120,37 @@ ${visual(d)}
   ${d.hint ? `<div class="hint">🔍 ${esc(d.hint)}</div>` : ''}
 </div>`;
 
+const journey = (j, e) => {
+  const spots = [ // polaroid positions: left, top, rotation
+    [86, 350, -2.5], [574, 340, 2], [92, 806, 1.5], [570, 800, -2],
+  ];
+  return `
+<style>
+body{background:var(--green);}
+.wrap{position:absolute;inset:80px 80px 64px;}
+h2{margin-top:22px;font-family:'Noto TC';font-weight:900;font-size:76px;line-height:1.1;}
+h2 b{font-family:'Montserrat','Noto TC';font-size:104px;color:var(--yellow);margin:0 10px;}
+.sub{margin-top:8px;font-family:'Noto TC';font-weight:700;font-size:40px;color:#F4F1EA;}
+.pol{position:absolute;width:420px;background:#fff;padding:16px 16px 0;border-radius:6px;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);}
+.pol .ph{width:388px;height:360px;background-color:#ddd;background-repeat:no-repeat;border-radius:2px;}
+.pol p{font-family:'Noto TC';font-weight:700;font-size:25px;color:var(--ink);text-align:center;padding:12px 0 14px;white-space:nowrap;}
+.cta{position:absolute;left:80px;right:80px;bottom:64px;text-align:center;background:var(--yellow);color:var(--ink);
+  font-family:'Noto TC';font-weight:900;font-size:44px;padding:22px 0;border-radius:24px;}
+.cta .hat{width:62px;height:54px;vertical-align:-8px;margin-left:12px;}
+</style>
+<div class="snow"></div>
+<div class="wrap">
+  <div class="pin">${PIN}${esc(e.area)}</div>
+  <h2>${esc(j.heading[0])}<b>${esc(j.heading[1])}</b>${esc(j.heading[2])}</h2>
+  <div class="sub">${esc(j.sub)}</div>
+</div>
+${j.photos.map((ph, i) => { const [l, t, r] = spots[i]; return `<div class="pol" style="left:${l}px;top:${t}px;transform:rotate(${r}deg)">
+  <div class="ph" style="background-image:url('${fileUrl(ph.src)}');background-size:${ph.zoom ?? 100}% auto;background-position:${ph.pos ?? 'center'}"></div>
+  <p>${esc(ph.caption)}</p></div>`; }).join('')}
+<div class="cta">${esc(j.cta)}${HAT}</div>`;
+};
+
 const outro = (o, e, doors) => `
 <style>
 body{background:var(--red);}
@@ -152,7 +183,8 @@ h2 b{font-family:'Montserrat','Noto TC';color:var(--yellow);}
     ['01-cover', cover(data.event)],
     ['02-overview', overview(data.overview, data.event)],
     ...data.doors.map((d, i) => [`${String(i + 3).padStart(2, '0')}-door-${String(i + 1).padStart(2, '0')}`, door(d, i)]),
-    [`${String(data.doors.length + 3).padStart(2, '0')}-collection`, outro(data.outro, data.event, data.doors)],
+    ...(data.journey ? [[`${String(data.doors.length + 3).padStart(2, '0')}-journey`, journey(data.journey, data.event)]] : []),
+    [`${String(data.doors.length + (data.journey ? 4 : 3)).padStart(2, '0')}-collection`, outro(data.outro, data.event, data.doors)],
   ];
   const outDir = process.argv[3] || path.join(ROOT, 'output');
   fs.rmSync(outDir, { recursive: true, force: true });

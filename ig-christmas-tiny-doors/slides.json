@@ -3,7 +3,10 @@
   "event": {
     "area": "Brisbane CBD",
     "eyebrow": "Christmas Tiny Doors 2026",
-    "title": ["布里斯本", "聖誕小門"],
+    "title": [
+      "布里斯本",
+      "聖誕小門"
+    ],
     "dates": "12/1（二）– 12/25（五）· 16 扇小門等你找",
     "price": "免費參加"
   },
@@ -11,12 +14,30 @@
     "heading": "活動怎麼玩？",
     "bgPhoto": "assets/door-06.jpg",
     "rows": [
-      ["日期", "2026/12/1（二）– 12/25（五）"],
-      ["費用", "免費，自由走訪"],
-      ["小門", "16 扇聖誕小門，由在地藝術家 Mace Robertson 打造"],
-      ["新門", "今年有 5 扇全新設計，戴聖誕帽 {hat} 的就是"],
-      ["範圍", "Queen Street Mall、King George Square、Brisbane Arcade、Wintergarden、Queens Plaza、Post Office Square、MacArthur Central、Reddacliff Place、Uptown、Brisbane Quarter"],
-      ["地圖", "到 Queen Street Mall 遊客中心拿紙本尋寶地圖，或上 Visit Brisbane 官網看電子版"]
+      [
+        "日期",
+        "2026/12/1（二）– 12/25（五）"
+      ],
+      [
+        "費用",
+        "免費，自由走訪"
+      ],
+      [
+        "小門",
+        "16 扇聖誕小門，由在地藝術家 Mace Robertson 打造"
+      ],
+      [
+        "新門",
+        "今年有 5 扇全新設計，戴聖誕帽 {hat} 的就是"
+      ],
+      [
+        "範圍",
+        "Queen Street Mall、King George Square、Brisbane Arcade、Wintergarden、Queens Plaza、Post Office Square、MacArthur Central、Reddacliff Place、Uptown、Brisbane Quarter"
+      ],
+      [
+        "地圖",
+        "到 Queen Street Mall 遊客中心拿紙本尋寶地圖，或上 Visit Brisbane 官網看電子版"
+      ]
     ]
   },
   "doors": [
@@ -24,7 +45,16 @@
       "name": "海灘度假聖誕老人",
       "location": "Queen Street Mall",
       "photo": "assets/door-01.jpg",
-      "fix": {"rotate": 0.2, "keystone": 0.5, "bbox": [565, 716, 1260, 1895]},
+      "fix": {
+        "rotate": 0.2,
+        "keystone": 0.5,
+        "bbox": [
+          565,
+          716,
+          1260,
+          1895
+        ]
+      },
       "desc": "天藍色的拱門畫上海浪和沙灘，聖誕老人穿著紅衣躺在海灘椅上曬太陽，台階還擺著聖誕野餐。南半球的聖誕就是這麼悠閒！",
       "hint": "找找看聖誕老人在哪裡曬太陽"
     },
@@ -32,7 +62,16 @@
       "name": "綠色玩具店",
       "location": "Brisbane CBD",
       "photo": "assets/door-02.jpg",
-      "fix": {"rotate": 0, "keystone": 0, "bbox": [509, 386, 2080, 1623]},
+      "fix": {
+        "rotate": 0,
+        "keystone": 0,
+        "bbox": [
+          509,
+          386,
+          2080,
+          1623
+        ]
+      },
       "desc": "掛著「TOYS」招牌的綠色小店，木瓦屋頂配人字紋木板，凸窗裡擺著一棵掛滿拐杖糖的聖誕樹，旁邊是一扇有圓形花窗的拱門。",
       "hint": "湊近看，櫥窗裡有一棵聖誕樹"
     },
@@ -41,7 +80,16 @@
       "location": "Brisbane CBD",
       "photo": "assets/door-03.jpg",
       "new": true,
-      "fix": {"rotate": -1.9, "keystone": 0.3, "bbox": [459, 837, 1154, 1638]},
+      "fix": {
+        "rotate": -1.9,
+        "keystone": 0.3,
+        "bbox": [
+          459,
+          837,
+          1154,
+          1638
+        ]
+      },
       "desc": "圓拱木門的門框綴滿銀色葉片，再圍上一圈木珠，門中央的綠色圓窗是一個和平符號，在灰色石牆前特別亮眼。",
       "hint": "圓窗裡藏了一個符號，看出來了嗎？"
     },
@@ -49,7 +97,16 @@
       "name": "尖拱雙開木門",
       "location": "Brisbane CBD",
       "photo": "assets/door-04.jpg",
-      "fix": {"rotate": -0.4, "keystone": 0, "bbox": [383, 706, 1159, 1653]},
+      "fix": {
+        "rotate": -0.4,
+        "keystone": 0,
+        "bbox": [
+          383,
+          706,
+          1159,
+          1653
+        ]
+      },
       "desc": "像教堂一樣的尖拱石框，配上兩扇深色木門和金色門環。拱頂掛著一圈綴滿紅色果子的綠色彩帶，古典又有聖誕氣氛。",
       "hint": "兩個門環，其中一個掛了小裝飾"
     },
@@ -58,7 +115,16 @@
       "location": "Brisbane Quarter · 300 George St",
       "photo": "assets/door-05.jpg",
       "new": true,
-      "fix": {"rotate": -0.95, "keystone": 0, "bbox": [257, 696, 1310, 1663]},
+      "fix": {
+        "rotate": -0.95,
+        "keystone": 0,
+        "bbox": [
+          257,
+          696,
+          1310,
+          1663
+        ]
+      },
       "desc": "生鏽的波浪鐵皮屋頂、黃色木板牆、紗門和木頭門廊，是很道地的澳洲內陸小屋。柱子上纏著綠色彩帶、紅緞帶和金鈴鐺。",
       "hint": "梵谷星夜門也在同一區"
     },
@@ -67,23 +133,50 @@
       "location": "Brisbane Quarter · 300 George St",
       "photo": "assets/door-06.jpg",
       "new": true,
-      "fix": {"rotate": 1.0, "keystone": 1.2, "bbox": [282, 474, 1245, 1819]},
+      "fix": {
+        "rotate": 1.0,
+        "keystone": 1.2,
+        "bbox": [
+          282,
+          474,
+          1245,
+          1819
+        ]
+      },
       "desc": "整扇門畫成梵谷的星夜風格：漩渦狀的星空、起伏的山丘和白色小屋，門邊還有一棵頂著金色星星的聖誕樹。",
       "hint": "黃色內陸小屋就在附近"
     },
     {
       "name": "阿爾卑斯木屋",
-      "location": "Brisbane CBD",
+      "location": "Queen Street Mall",
       "photo": "assets/door-07.jpg",
-      "fix": {"rotate": 0.85, "keystone": 1.35, "bbox": [136, 844, 1804, 2216]},
+      "fix": {
+        "rotate": 0.85,
+        "keystone": 1.35,
+        "bbox": [
+          136,
+          844,
+          1804,
+          2216
+        ]
+      },
       "desc": "木瓦斜屋頂、白色灰泥牆、藍色窗框和藍頂煙囪，像是從雪山小鎮搬來的木屋。山牆上掛著冬青、紅蝴蝶結和金鈴鐺。",
-      "hint": "窗邊也掛了一顆小金鈴"
+      "hint": "就在大胡桃鉗士兵的花台腳下"
     },
     {
       "name": "薑餅屋",
       "location": "Brisbane CBD",
       "photo": "assets/door-08.jpg",
-      "fix": {"rotate": -0.3, "keystone": 0.7, "bbox": [217, 494, 1275, 1794]},
+      "fix": {
+        "rotate": -0.3,
+        "keystone": 0.7,
+        "bbox": [
+          217,
+          494,
+          1275,
+          1794
+        ]
+      },
       "desc": "巧克力色的薑餅屋畫滿白色糖霜花紋，兩邊立著紅白拐杖糖，看起來真的很好吃，所以門口特地插了一塊小牌子提醒大家。",
       "hint": "看清楚門邊小牌子寫什麼"
     },
@@ -91,7 +184,16 @@
       "name": "紅點蘑菇屋",
       "location": "Brisbane CBD",
       "photo": "assets/door-09.jpg",
-      "fix": {"rotate": 0, "keystone": 0, "bbox": [212, 514, 1315, 1804]},
+      "fix": {
+        "rotate": 0,
+        "keystone": 0,
+        "bbox": [
+          212,
+          514,
+          1315,
+          1804
+        ]
+      },
       "desc": "紅底白點的蘑菇屋頂開了一扇小圓窗，下面是一扇有圓窗的拱形木門，看起來就像童話裡小精靈的家。",
       "hint": "屋頂上還有一扇小圓窗"
     },
@@ -100,7 +202,16 @@
       "location": "Brisbane CBD",
       "photo": "assets/door-10.jpg",
       "new": true,
-      "fix": {"rotate": 0, "keystone": 1.7, "bbox": [217, 837, 1255, 1628]},
+      "fix": {
+        "rotate": 0,
+        "keystone": 1.7,
+        "bbox": [
+          217,
+          837,
+          1255,
+          1628
+        ]
+      },
       "desc": "滿是鉚釘的銅色金屬門，接著銅管、壓力錶和黃銅舷窗，角落的牌子寫著「PORTAL 52」，連傳送門也掛上了聖誕彩帶。",
       "hint": "找找寫著 PORTAL 52 的牌子"
     },
@@ -108,7 +219,16 @@
       "name": "紅門綠框",
       "location": "Brisbane CBD",
       "photo": "assets/door-11.jpg",
-      "fix": {"rotate": 1.0, "keystone": 0.5, "bbox": [378, 580, 1179, 1663]},
+      "fix": {
+        "rotate": 1.0,
+        "keystone": 0.5,
+        "bbox": [
+          378,
+          580,
+          1179,
+          1663
+        ]
+      },
       "desc": "深綠色門框配上大紅色的門，門上掛著聖誕花圈，兩邊各放一盆小花，是最經典的聖誕配色。",
       "hint": "門口兩盆小花別錯過"
     },
@@ -116,7 +236,16 @@
       "name": "聖誕禮物門",
       "location": "Brisbane CBD",
       "photo": "assets/door-12.jpg",
-      "fix": {"rotate": 0.2, "keystone": 1.15, "bbox": [252, 469, 1295, 1809]},
+      "fix": {
+        "rotate": 0.2,
+        "keystone": 1.15,
+        "bbox": [
+          252,
+          469,
+          1295,
+          1809
+        ]
+      },
       "desc": "白色門廊中間的藍綠色門，被一條印著 Merry Christmas 的銀色緞帶綁成一份大禮物，兩側是金色側窗，台階也漆成藍色。",
       "hint": "這扇門被綁成了一份禮物"
     },
@@ -124,7 +253,17 @@
       "name": "聖誕老人工坊",
       "location": "MacArthur Central",
       "photo": "assets/door-13.jpg",
-      "fix": {"rotate": 0.4, "keystone": 0, "bbox": [121, 323, 1346, 1965], "fill": "blur"},
+      "fix": {
+        "rotate": 0.4,
+        "keystone": 0,
+        "bbox": [
+          121,
+          323,
+          1346,
+          1965
+        ],
+        "fill": "blur"
+      },
       "desc": "屋頂積著白雪的「Santa's Workshop」，紅色雙門上掛著「open」小牌子。抬頭一看，牆上的聖誕老人正駕著麋鹿雪橇出發送禮。",
       "hint": "抬頭看，雪橇正飛過去"
     },
@@ -132,7 +271,16 @@
       "name": "聖誕樹屋",
       "location": "Brisbane CBD",
       "photo": "assets/door-14.jpg",
-      "fix": {"rotate": 0, "keystone": 0, "bbox": [71, 464, 1406, 1663]},
+      "fix": {
+        "rotate": 0,
+        "keystone": 0,
+        "bbox": [
+          71,
+          464,
+          1406,
+          1663
+        ]
+      },
       "desc": "彎彎的樹幹頂著一大片綠色樹冠，樹根之間藏著一扇有鐵花鉸鏈的拱形木門，樹幹纏著綠色彩帶、紅緞帶和小金鈴。",
       "hint": "緞帶上寫著 Merry Christmas"
     },
@@ -141,7 +289,16 @@
       "location": "Brisbane CBD",
       "photo": "assets/door-15.jpg",
       "new": true,
-      "fix": {"rotate": -1.6, "keystone": 0.25, "bbox": [232, 655, 1275, 1679]},
+      "fix": {
+        "rotate": -1.6,
+        "keystone": 0.25,
+        "bbox": [
+          232,
+          655,
+          1275,
+          1679
+        ]
+      },
       "desc": "白色門框和扇形門楣，配上一扇天藍色的門，四周手繪了一整圈像瓦拉塔、佛塔樹、蘭花這類澳洲原生花，色彩超繽紛。",
       "hint": "數數看有幾種花"
     },
@@ -149,13 +306,60 @@
       "name": "雙門排屋",
       "location": "Brisbane CBD",
       "photo": "assets/door-16.jpg",
-      "fix": {"rotate": 0.65, "keystone": 1.0, "bbox": [237, 287, 1246, 1679]},
+      "fix": {
+        "rotate": 0.65,
+        "keystone": 1.0,
+        "bbox": [
+          237,
+          287,
+          1246,
+          1679
+        ]
+      },
       "desc": "米黃色的連棟門面並排著一綠一粉兩扇門，各有自己的台階、玻璃楣窗和黃銅信箱，像一條迷你版的歐式街道。",
       "hint": "一次兩扇門，一綠一粉"
     }
   ],
   "outro": {
-    "heading": ["16 扇", "你找到幾扇了？"],
+    "heading": [
+      "16 扇",
+      "你找到幾扇了？"
+    ],
     "cta": "收藏這篇 ✦ 標記要一起去找門的朋友"
+  },
+  "journey": {
+    "heading": [
+      "走了",
+      "11,248",
+      "步"
+    ],
+    "sub": "終於把 16 扇門全部找齊！",
+    "photos": [
+      {
+        "src": "assets/journey-steps.jpg",
+        "caption": "手錶認證 11,248 步",
+        "zoom": 150,
+        "pos": "42% 60%"
+      },
+      {
+        "src": "assets/journey-tree.jpg",
+        "caption": "King George Square 大聖誕樹",
+        "zoom": 100,
+        "pos": "50% 30%"
+      },
+      {
+        "src": "assets/journey-mural.jpg",
+        "caption": "滿街都是聖誕佈置",
+        "zoom": 100,
+        "pos": "50% 55%"
+      },
+      {
+        "src": "assets/journey-nutcracker.jpg",
+        "caption": "胡桃鉗腳下也藏了一扇",
+        "zoom": 100,
+        "pos": "50% 75%"
+      }
+    ],
+    "cta": "換你們來試試看吧！"
   }
 }
