@@ -20,6 +20,25 @@
       "hint": "一進 Mall 就被它歡迎"
     },
     {
+      "id": "wintergarden",
+      "photo": "assets/wintergarden.jpg",
+      "pos": "35% 60%",
+      "location": "Wintergarden",
+      "title": "巨型聖誕球",
+      "desc": "Wintergarden 門口立著一顆閃閃發亮的金色大星星，旁邊散落著金、綠、紅三色的巨型幾何聖誕球，球上還鏤空了一顆顆小星星。",
+      "hint": "每一顆都比人還大"
+    },
+    {
+      "id": "davidjones",
+      "photo": "assets/davidjones.jpg",
+      "pos": "50% 60%",
+      "tree": true,
+      "location": "David Jones",
+      "title": "百貨公司的聖誕門面",
+      "desc": "David Jones 門口兩側各立一棵掛滿金色球的聖誕樹，中間站著兩尊紅色制服的胡桃鉗士兵，整個入口都是紅金配色。",
+      "hint": "店裡還藏了更多胡桃鉗"
+    },
+    {
       "id": "qp",
       "photo": "assets/qp-tree.jpg",
       "pos": "50% 28%",
@@ -38,6 +57,16 @@
       "title": "藍金配色聖誕樹",
       "desc": "不走紅綠路線！電信門市門口的聖誕樹用藍色和金色的彩帶、球，樹下堆著同樣藍黃配色的大禮物盒。",
       "hint": "連樓梯扶手都纏滿了花圈"
+    },
+    {
+      "id": "bq",
+      "photo": "assets/bq-tree.jpg",
+      "pos": "50% 78%",
+      "tree": true,
+      "location": "Brisbane Quarter",
+      "title": "金色亮片聖誕樹",
+      "desc": "用金色亮片拼成的三角形聖誕樹，中間是 BQ 兩個字母，底下擺著一圈金色鏡面球，樹前還有一張金色絨布圓凳。",
+      "hint": "天花板也掛著金色大圓球"
     },
     {
       "id": "regent",
