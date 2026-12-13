@@ -7,7 +7,6 @@ const { chromium } = require('playwright');
 const ROOT = __dirname;
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'slides.json'), 'utf8'));
 const W = 1080, H = 1440;
-const TOTAL_DOORS = 16;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fileUrl = (p) => 'file://' + path.join(ROOT, p);
@@ -38,50 +37,8 @@ body{font-family:'Montserrat','Noto TC',sans-serif;color:#fff;background:var(--i
 
 const PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>`;
 
-// ---------- illustrations (clearly labelled as illustrative on the slide) ----------
-const ILLUSTRATIONS = {
-  cottage: `<svg viewBox="0 0 1080 1065" preserveAspectRatio="xMidYMid slice">
-    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E7FB8"/><stop offset="1" stop-color="#9ED0E6"/></linearGradient></defs>
-    <rect width="1080" height="1065" fill="url(#sky)"/>
-    <circle cx="860" cy="210" r="90" fill="#FFE27A" opacity=".9"/>
-    <rect y="820" width="1080" height="245" fill="#C9662F"/><rect y="820" width="1080" height="24" fill="#A9521F"/>
-    <g transform="translate(290 360)">
-      <clipPath id="roof"><polygon points="-40,170 250,0 540,170"/></clipPath><polygon points="-40,170 250,0 540,170" fill="#8A9BA6"/><g clip-path="url(#roof)">
-      ${Array.from({length:14},(_,i)=>`<line x1="${-20+i*40}" y1="0" x2="${-20+i*40}" y2="170" stroke="#6F808B" stroke-width="5"/>`).join('')}</g>
-      <rect x="0" y="170" width="500" height="300" fill="#FFC72C"/>
-      <rect x="0" y="170" width="500" height="18" fill="#E5A800"/>
-      <rect x="300" y="235" width="140" height="120" rx="6" fill="#7EC8E3" stroke="#fff" stroke-width="16"/>
-      <line x1="370" y1="235" x2="370" y2="355" stroke="#fff" stroke-width="10"/><line x1="300" y1="295" x2="440" y2="295" stroke="#fff" stroke-width="10"/>
-      <rect x="70" y="270" width="140" height="200" rx="70" ry="70" fill="#2F6B3A"/><rect x="70" y="340" width="140" height="130" fill="#2F6B3A"/>
-      <circle cx="180" cy="380" r="9" fill="#FFC72C"/>
-      <path d="M70 270 q20 -40 70 -40" stroke="#C8102E" stroke-width="10" fill="none"/>
-      <circle cx="140" cy="236" r="28" fill="none" stroke="#2F6B3A" stroke-width="12"/><circle cx="140" cy="208" r="10" fill="#C8102E"/>
-    </g>
-  </svg>`,
-  vangogh: `<svg viewBox="0 0 1080 1065" preserveAspectRatio="xMidYMid slice">
-    <rect width="1080" height="1065" fill="#13285C"/>
-    ${Array.from({length:9},(_,r)=>Array.from({length:8},(_,c)=>{const x=c*150+(r%2)*75-20,y=r*130+20;return `<path d="M${x} ${y} q40 -38 80 0 t80 0" stroke="${['#2F5BB7','#4C7BD9','#1E3F8A','#7FA7E8'][(r+c)%4]}" stroke-width="14" fill="none" stroke-linecap="round"/>`}).join('')).join('')}
-    <g fill="none" stroke-linecap="round">
-      <circle cx="820" cy="320" r="70" fill="#FFD84A"/><circle cx="820" cy="320" r="100" stroke="#FFE98A" stroke-width="12" opacity=".8"/>
-      <circle cx="230" cy="330" r="34" fill="#FFE98A"/><circle cx="230" cy="330" r="56" stroke="#FFD84A" stroke-width="9"/>
-      <circle cx="560" cy="270" r="22" fill="#FFE98A"/><circle cx="420" cy="120" r="18" fill="#FFE98A"/>
-    </g>
-    <g transform="translate(360 430)">
-      <path d="M0 520 V180 A180 180 0 0 1 360 180 V520 Z" fill="#E8A93B" stroke="#7A4A12" stroke-width="18"/>
-      ${Array.from({length:6},(_,i)=>`<path d="M${30+i*55} 520 V200 q10 -90 25 -120" stroke="${['#C97A1E','#F3C766','#B5641A'][i%3]}" stroke-width="16" fill="none" stroke-linecap="round"/>`).join('')}
-      <circle cx="180" cy="170" r="52" fill="#13285C" stroke="#7A4A12" stroke-width="14"/>
-      <path d="M150 170 q30 -30 60 0" stroke="#FFD84A" stroke-width="10" fill="none" stroke-linecap="round"/>
-      <circle cx="295" cy="360" r="14" fill="#7A4A12"/>
-    </g>
-    <rect y="950" width="1080" height="115" fill="#1A1A1A"/>
-  </svg>`,
-};
-
-const visual = (d) => {
-  if (d.photo) return `<div class="visual" style="background-image:url('${fileUrl(d.photo)}')"></div>`;
-  const svg = ILLUSTRATIONS[d.illustration] || ILLUSTRATIONS.cottage;
-  return `<div class="visual">${svg}<div class="illus-tag">示意插畫・實際模樣請到現場找找看</div></div>`;
-};
+const visual = (d) =>
+  `<div class="visual" style="background-image:url('${fileUrl(d.photo)}');background-position:50% ${d.focus ?? 50}%"></div>`;
 
 // ---------- slide templates ----------
 const cover = (e) => `
@@ -126,21 +83,18 @@ h2{margin-top:30px;font-family:'Noto TC';font-weight:900;font-size:104px;line-he
 
 const door = (d, i) => `
 <style>
-.visual{position:absolute;left:0;top:0;width:${W}px;height:1065px;background:center/cover no-repeat;overflow:hidden;}
-.visual svg{width:100%;height:100%;display:block;}
-.illus-tag{position:absolute;left:80px;top:128px;background:rgba(0,0,0,.45);font-family:'Noto TC';font-weight:500;font-size:22px;
-  padding:8px 18px;border-radius:999px;color:rgba(255,255,255,.9);}
+.visual{position:absolute;left:0;top:0;width:${W}px;height:1090px;background-size:cover;background-repeat:no-repeat;}
 .topfade{position:absolute;left:0;right:0;top:0;height:240px;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0));}
-.botfade{position:absolute;left:0;right:0;top:640px;height:430px;background:linear-gradient(180deg,rgba(20,20,20,0),var(--ink) 92%);}
+.botfade{position:absolute;left:0;right:0;top:820px;height:280px;background:linear-gradient(180deg,rgba(20,20,20,0),var(--ink) 92%);}
 .head{position:absolute;left:80px;right:80px;top:56px;display:flex;justify-content:space-between;align-items:center;}
 .pin{font-size:30px;}
 .num{font-weight:900;font-size:26px;letter-spacing:2px;background:var(--yellow);color:var(--ink);padding:12px 22px;border-radius:999px;}
 .num b{font-size:34px;}
-.text{position:absolute;left:80px;right:80px;bottom:76px;}
-h2{font-family:'Noto TC';font-weight:900;font-size:96px;line-height:1.1;letter-spacing:2px;}
-.desc{margin-top:22px;font-family:'Noto TC';font-weight:500;font-size:33px;line-height:1.62;color:#EDEAE3;}
-.hint{margin-top:30px;display:inline-flex;align-items:center;gap:12px;border:3px solid var(--yellow);color:var(--yellow);
-  font-family:'Noto TC';font-weight:700;font-size:28px;padding:12px 26px;border-radius:999px;}
+.text{position:absolute;left:80px;right:80px;bottom:64px;}
+h2{font-family:'Noto TC';font-weight:900;font-size:84px;line-height:1.1;letter-spacing:2px;}
+.desc{margin-top:18px;font-family:'Noto TC';font-weight:500;font-size:31px;line-height:1.58;color:#EDEAE3;}
+.hint{margin-top:24px;display:inline-flex;align-items:center;gap:12px;border:3px solid var(--yellow);color:var(--yellow);
+  font-family:'Noto TC';font-weight:700;font-size:27px;padding:10px 24px;border-radius:999px;}
 </style>
 ${visual(d)}
 <div class="topfade"></div><div class="botfade"></div>

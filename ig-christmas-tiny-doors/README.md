@@ -7,4 +7,4 @@
 2. 在 `slides.json` 的 `doors` 加一筆：`name`、`location`、`photo`、`desc`、`hint`。
 3. 執行 `node build.js`，`output/` 會重新產生全部圖片。
 
-沒有照片的門可改用 `"illustration": "cottage"` 或 `"vangogh"`，圖上會自動標示「示意插畫」。
+`focus` 控制照片的垂直取景（0＝最上、100＝最下），主體被文字擋住時調這個值。
