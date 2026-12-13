@@ -21,6 +21,16 @@ const ACCOUNT = {
   username: 'brisbane.littlefinds',
   name: '布里斯本小發現｜Brisbane Little Finds',
   bio: ['📍 Brisbane, QLD', '👟 用雙腳收集布里斯本的小驚喜', '🎉 活動｜散步路線｜免費景點｜在地美食', '🎄 聖誕小門 16/16 全收集 ↓'],
+  highlights: ['tiny-doors', 'events', 'walks', 'free', 'food'],
+  posts: ['output/01-cover.png'],
+};
+// Option B: reuse the existing account @pmcareerlife ("a PM's life in Brisbane")
+const PM_ACCOUNT = {
+  username: 'pmcareerlife',
+  name: 'PM可live｜一個 PM 的布里斯本生活',
+  bio: ['📍 Brisbane, QLD', '💼 PM 的職涯 × 生活紀錄', '🗺️ 用 PM 的方式規劃週末：活動｜散步路線｜美食', '🎄 聖誕小門 16/16 全收集 ↓'],
+  highlights: ['career', 'tiny-doors', 'events', 'walks', 'food'],
+  posts: ['post2-christmas-walk/output/01-cover.png', 'output/01-cover.png'], // newest first, like the IG grid
 };
 
 // Santa hat (same drawing as the carousel), as an SVG group placed by transform
@@ -69,15 +79,17 @@ const icons = {
     <circle cx="640" cy="425" r="34" fill="${C.yellow}"/>`,
   'free': `<path d="M310 400 H770 V490 a50 50 0 0 0 0 100 V680 H310 V590 a50 50 0 0 0 0 -100 Z" ${S}/>
     <text x="540" y="566" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="94" fill="${C.yellow}" letter-spacing="2">FREE</text>`,
+  'career': `<rect x="300" y="430" width="480" height="330" rx="48" ${S}/><path d="M450 430 V395 a35 35 0 0 1 35 -35 H595 a35 35 0 0 1 35 35 V430 M300 570 H780" ${S}/>
+    <rect x="510" y="540" width="60" height="60" rx="12" fill="${C.yellow}"/>`,
   'food': `<path d="M350 470 H680 V600 a140 140 0 0 1 -140 140 H490 a140 140 0 0 1 -140 -140 Z" ${S}/>
     <path d="M680 510 h30 a60 60 0 0 1 0 120 h-40" ${S}/><path d="M320 800 H720" ${S}/>
     <path d="M450 300 c-30 40 30 60 0 100 M530 290 c-30 40 30 60 0 100 M610 300 c-30 40 30 60 0 100" fill="none" stroke="${C.cream}" stroke-width="24" stroke-linecap="round"/>`,
 };
-const HIGHLIGHTS = [['tiny-doors', '聖誕小門'], ['events', '季節活動'], ['walks', '散步路線'], ['free', '免費景點'], ['food', '在地美食']];
+const LABELS = { 'career': 'PM 職涯', 'tiny-doors': '聖誕小門', 'events': '季節活動', 'walks': '散步路線', 'free': '免費景點', 'food': '在地美食' };
 const cover = (k) => `<svg viewBox="0 0 1080 1080" width="1080" height="1080"><rect width="1080" height="1080" fill="${C.green}"/>${icons[k]}</svg>`;
 
 // ---------- profile preview (phone-width mock, not a real app screenshot) ----------
-const preview = () => `
+const preview = (A) => `
 <style>
 body{background:#fff;color:${C.ink};font-family:'Noto TC',sans-serif;}
 .top{display:flex;align-items:center;gap:60px;padding:56px 48px 0;}
@@ -94,11 +106,11 @@ body{background:#fff;color:${C.ink};font-family:'Noto TC',sans-serif;}
 .grid div{aspect-ratio:3/4;background:#f0f0f0 center/cover;display:flex;align-items:center;justify-content:center;font-size:30px;color:#999;font-weight:700;}
 </style>
 <div class="top"><div class="av"><img src="avatar-xmas.png"></div>
-  <div><div class="user">${ACCOUNT.username}</div><div class="tag">個人檔案預覽（示意）</div></div></div>
-<div class="name">${ACCOUNT.name}</div>
-<div class="bio">${ACCOUNT.bio.join('<br>')}</div>
-<div class="hl">${HIGHLIGHTS.map(([k, l]) => `<div><img src="highlight-${k}.png">${l}</div>`).join('')}</div>
-<div class="grid"><div style="background-image:url('${fileUrl('output/01-cover.png')}')"></div><div>下一篇</div><div>下一篇</div></div>`;
+  <div><div class="user">${A.username}</div><div class="tag">個人檔案預覽（示意）</div></div></div>
+<div class="name">${A.name}</div>
+<div class="bio">${A.bio.join('<br>')}</div>
+<div class="hl">${A.highlights.map((k) => `<div><img src="highlight-${k}.png">${LABELS[k]}</div>`).join('')}</div>
+<div class="grid">${[0, 1, 2].map((i) => A.posts[i] ? `<div style="background-image:url('${fileUrl(A.posts[i])}')"></div>` : '<div>下一篇</div>').join('')}</div>`;
 
 (async () => {
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -119,7 +131,8 @@ body{background:#fff;color:${C.ink};font-family:'Noto TC',sans-serif;}
   };
   await shoot('avatar', avatar(false), 1080, 1080);
   await shoot('avatar-xmas', avatar(true), 1080, 1080);
-  for (const [k] of HIGHLIGHTS) await shoot(`highlight-${k}`, cover(k), 1080, 1080);
-  await shoot('profile-preview', preview(), 1080, 1500);
+  for (const k of Object.keys(LABELS)) await shoot(`highlight-${k}`, cover(k), 1080, 1080);
+  await shoot('profile-preview', preview(ACCOUNT), 1080, 1500);
+  await shoot('profile-preview-pmcareerlife', preview(PM_ACCOUNT), 1080, 1500);
   await browser.close();
 })();
