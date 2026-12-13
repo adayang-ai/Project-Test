@@ -28,3 +28,12 @@ NODE_PATH=$(npm root -g) node post3-dinners/build.js
 ```
 
 Upload set: `ig-upload/post3/` (14 slides, caption, and the graded photos on their own in `graded-photos/`).
+
+## Christmas card (English, for colleagues)
+
+`card/`: a 5 x 7 in card. Front: the 16 tiny doors; inside: the message. Wording is in `card/card.json`.
+
+```bash
+NODE_PATH=$(npm root -g) node card/build.js   # output/front.png, output/inside.png (300 dpi)
+python3 card/make_pdf.py                       # output/christmas-card.pdf, 2 pages, for printing
+```
