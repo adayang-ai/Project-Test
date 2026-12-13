@@ -16,3 +16,15 @@
 Nine stops (trees, the visitor centre, lunch, public art), a route slide and a closing slide.
 Edit `post2-christmas-walk/slides.json` (`pos` sets the photo crop; `tree: true` adds the tree tag;
 `inset` adds a polaroid), then run `NODE_PATH=$(npm root -g) node post2-christmas-walk/build.js`.
+
+## Post 3: 布里斯本一個人的晚餐
+
+`post3-dinners/`: same look as post 2. `grade.py` colour-grades the photos in `raw/` into `assets/`
+(white balance from the white counter and plates, a little brighter, gentle contrast, more colour, slightly warm).
+
+```bash
+python3 post3-dinners/grade.py
+NODE_PATH=$(npm root -g) node post3-dinners/build.js
+```
+
+Upload set: `ig-upload/post3/` (14 slides, caption, and the graded photos on their own in `graded-photos/`).
