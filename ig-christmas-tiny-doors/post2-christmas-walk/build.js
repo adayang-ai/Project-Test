@@ -124,7 +124,7 @@ h2 b{display:block;font-family:'Montserrat';font-size:170px;line-height:1.05;col
   box-shadow:0 14px 34px rgba(0,0,0,.45);}
 .pol .ph{width:302px;height:330px;background:url('${url('assets/steps.jpg')}') 42% 60%/150% auto no-repeat;}
 .pol p{font-family:'Noto TC';font-weight:900;font-size:26px;color:var(--ink);text-align:center;padding:10px 0 12px;}
-.stats{position:absolute;left:0;right:0;top:790px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.stats{position:absolute;left:0;right:0;top:850px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
 .st{background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.35);border-radius:26px;padding:28px 10px;text-align:center;}
 .st b{display:block;font-family:'Montserrat';font-weight:900;font-size:86px;line-height:1;color:var(--yellow);}
 .st span{display:block;margin-top:12px;font-family:'Noto TC';font-weight:900;font-size:30px;}
@@ -139,7 +139,7 @@ h2 b{display:block;font-family:'Montserrat';font-size:170px;line-height:1.05;col
   <h2>${esc(o.heading[0])}<b>${esc(o.heading[1])}</b>${esc(o.heading[2])}</h2>
   <div class="pol"><div class="ph"></div><p>手錶認證 ✓</p></div>
   <div class="stats">${o.stats.map(([n, l]) => `<div class="st"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>
-  <div class="note">👈 <b>${esc(o.note)}</b></div>
+  ${o.note ? `<div class="note">👈 <b>${esc(o.note)}</b></div>` : ''}
   <div class="cta">${esc(o.cta)}</div>
 </div>`;
 
