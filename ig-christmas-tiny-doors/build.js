@@ -5,7 +5,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = __dirname;
-const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'slides.json'), 'utf8'));
+const data = JSON.parse(fs.readFileSync(process.argv[2] || path.join(ROOT, 'slides.json'), 'utf8'));
 const W = 1080, H = 1440;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -30,11 +30,20 @@ body{font-family:'Montserrat','Noto TC',sans-serif;color:#fff;background:var(--i
 .pill{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:900;font-size:28px;letter-spacing:3px;
   padding:14px 34px;border-radius:999px;}
 .shadow{text-shadow:0 2px 18px rgba(0,0,0,.45);}
+.new{position:relative;display:inline-flex;align-items:center;background:var(--red);color:#fff;font-family:'Montserrat';font-weight:900;
+  font-size:26px;letter-spacing:2px;padding:9px 20px 9px 22px;border-radius:999px;text-shadow:none;box-shadow:0 0 0 3px #fff;}
+.new .hat{position:absolute;left:-22px;top:-30px;width:56px;height:49px;transform:rotate(-18deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));}
 .snow{position:absolute;inset:0;pointer-events:none;
   background-image:radial-gradient(rgba(255,255,255,.10) 2px,transparent 2.5px),radial-gradient(rgba(255,255,255,.06) 1.5px,transparent 2px);
   background-size:90px 90px,55px 55px;background-position:0 0,27px 40px;}
 `;
 
+const HAT = `<svg class="hat" viewBox="0 0 64 56" aria-hidden="true">
+  <path d="M8 44 C12 24 26 8 46 6 C53 6 57 11 54 17 C48 15 42 21 44 44 Z" fill="#D7192F"/>
+  <path d="M30 12 C26 20 22 30 20 44 L14 44 C17 30 22 20 30 12 Z" fill="#A50F22" opacity=".55"/>
+  <rect x="2" y="39" width="52" height="15" rx="7.5" fill="#fff"/>
+  <circle cx="55" cy="15" r="7.5" fill="#fff"/></svg>`;
+const NEW_BADGE = `<span class="new">${HAT}NEW</span>`;
 const PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>`;
 
 // photos are straightened and framed by prepare.py into assets/framed/
@@ -93,6 +102,7 @@ const door = (d, i) => `
 .num{font-weight:900;font-size:26px;letter-spacing:2px;background:var(--yellow);color:var(--ink);padding:12px 22px;border-radius:999px;}
 .num b{font-size:34px;}
 .text{position:absolute;left:80px;right:80px;bottom:64px;}
+.titlerow{display:flex;align-items:center;gap:34px;}
 h2{font-family:'Noto TC';font-weight:900;font-size:84px;line-height:1.1;letter-spacing:2px;}
 .desc{margin-top:18px;font-family:'Noto TC';font-weight:500;font-size:31px;line-height:1.58;color:#EDEAE3;}
 .hint{margin-top:24px;display:inline-flex;align-items:center;gap:12px;border:3px solid var(--yellow);color:var(--yellow);
@@ -103,7 +113,7 @@ ${visual(d)}
 <div class="head shadow"><div class="pin">${PIN}${esc(d.location)}</div>
   <div class="num" style="text-shadow:none">DOOR <b>${String(i + 1).padStart(2, '0')}</b></div></div>
 <div class="text">
-  <h2 class="shadow">${esc(d.name)}</h2>
+  <div class="titlerow"><h2 class="shadow">${esc(d.name)}</h2>${d.new ? NEW_BADGE : ''}</div>
   <p class="desc">${esc(d.desc)}</p>
   ${d.hint ? `<div class="hint">🔍 ${esc(d.hint)}</div>` : ''}
 </div>`;
@@ -114,6 +124,10 @@ body{background:var(--red);}
 .wrap{position:absolute;inset:80px 80px 64px;}
 h2{margin-top:22px;font-family:'Noto TC';font-weight:900;font-size:76px;line-height:1.1;}
 h2 b{font-family:'Montserrat','Noto TC';color:var(--yellow);}
+.t .hat{position:absolute;right:8px;top:6px;width:58px;height:51px;transform:rotate(14deg);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 2px 4px rgba(0,0,0,.5));}
+.legend{margin-top:24px;display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--ink);font-family:'Noto TC';font-weight:700;
+  font-size:28px;padding:8px 24px 8px 16px;border-radius:999px;}
+.legend .hat{width:42px;height:37px;}
 .grid{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .t{position:relative;aspect-ratio:1;border-radius:18px;background-size:cover;background-repeat:no-repeat;
   box-shadow:0 0 0 3px rgba(255,255,255,.9);}
@@ -126,7 +140,8 @@ h2 b{font-family:'Montserrat','Noto TC';color:var(--yellow);}
 <div class="wrap">
   <div class="pin">${PIN}${esc(e.area)}</div>
   <h2><b>${esc(o.heading[0])}</b> ${esc(o.heading[1])}</h2>
-  <div class="grid">${doors.map((d, i) => `<div class="t" style="background-image:url('${framed(d)}');background-position:50% 50%"><i>${String(i + 1).padStart(2, '0')}</i></div>`).join('')}</div>
+  <div class="grid">${doors.map((d, i) => `<div class="t" style="background-image:url('${framed(d)}');background-position:50% 50%"><i>${String(i + 1).padStart(2, '0')}</i>${d.new ? HAT : ''}</div>`).join('')}</div>
+  ${doors.some((d) => d.new) ? `<div class="legend">${HAT}戴聖誕帽的是今年新門</div>` : ''}
   <div class="cta">${esc(o.cta)}</div>
 </div>`;
 
@@ -137,7 +152,7 @@ h2 b{font-family:'Montserrat','Noto TC';color:var(--yellow);}
     ...data.doors.map((d, i) => [`${String(i + 3).padStart(2, '0')}-door-${String(i + 1).padStart(2, '0')}`, door(d, i)]),
     [`${String(data.doors.length + 3).padStart(2, '0')}-collection`, outro(data.outro, data.event, data.doors)],
   ];
-  const outDir = path.join(ROOT, 'output');
+  const outDir = process.argv[3] || path.join(ROOT, 'output');
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir);
   const browser = await chromium.launch();
