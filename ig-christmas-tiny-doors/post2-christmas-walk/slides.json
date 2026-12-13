@@ -17,7 +17,7 @@
       "location": "Queen Street Mall",
       "title": "胡桃鉗守門",
       "desc": "Queen Street Mall 的入口拱門纏滿綠葉和紅金銀色的球，旁邊站著一尊比人還高的胡桃鉗士兵，紅色鼓形底座超吸睛。",
-      "hint": "Mall 裡另一尊胡桃鉗腳下藏著 07 號門"
+      "hint": "Mall 裡另一尊胡桃鉗腳下藏著 08 號門"
     },
     {
       "id": "qp",
@@ -76,19 +76,28 @@
       "hint": "一查才發現，它就在附近！"
     },
     {
+      "id": "door16",
+      "photo": "../assets/framed/door-15.jpg",
+      "pos": "50% 50%",
+      "location": "140 Elizabeth St",
+      "title": "終於找到最後一扇！",
+      "desc": "上網一查，最後一扇就在附近：Albert Lane 這側入口的澳洲野花小門。天藍色的門被一整圈手繪的澳洲原生花圍住，16 扇終於收集完成！",
+      "hint": "在 Albert Lane 這側的入口"
+    },
+    {
       "id": "kgs",
       "photo": "assets/kgs-tree.jpg",
       "pos": "50% 22%",
       "tree": true,
       "location": "King George Square",
       "title": "最大棵的聖誕樹",
-      "desc": "市政廳前的大聖誕樹掛滿紅蝴蝶結、金星星和拐杖糖。喝完咖啡走過來，旁邊的大銅像底座下，就是我找了好久的第 16 扇門！",
-      "hint": "小門就在袋鼠銅像旁邊",
+      "desc": "市政廳前的大聖誕樹掛滿紅蝴蝶結、金星星和拐杖糖。旁邊袋鼠銅像下的雙門排屋，是我今天找到的第一扇門，回程經過時光線剛好，又重拍了一次。",
+      "hint": "下午光線比較好，回來重拍",
       "inset": {
         "photo": "assets/door16-inset.jpg",
         "pos": "50% 50%",
         "zoom": 100,
-        "caption": "第 16 扇門 ✓"
+        "caption": "第 1 扇門，重拍 📷"
       }
     },
     {

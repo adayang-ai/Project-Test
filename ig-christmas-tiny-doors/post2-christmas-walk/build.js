@@ -63,10 +63,10 @@ const route = (stops) => `
 body{background:var(--green);}
 .wrap{position:absolute;inset:80px 80px 64px;}
 h2{margin-top:20px;font-family:'Noto TC';font-weight:900;font-size:80px;line-height:1.1;}
-.list{margin-top:44px;display:flex;flex-direction:column;gap:22px;position:relative;}
-.list::before{content:'';position:absolute;left:128px;top:40px;bottom:40px;border-left:5px dotted rgba(255,201,60,.55);}
+.list{margin-top:40px;display:flex;flex-direction:column;gap:14px;position:relative;}
+.list::before{content:'';position:absolute;left:124px;top:40px;bottom:40px;border-left:5px dotted rgba(255,201,60,.55);}
 .row{display:flex;align-items:center;gap:26px;position:relative;}
-.th{width:100px;height:100px;border-radius:18px;background-size:cover;flex:none;box-shadow:0 0 0 4px #fff;}
+.th{width:92px;height:92px;border-radius:18px;background-size:cover;flex:none;box-shadow:0 0 0 4px #fff;}
 .n{width:52px;height:52px;flex:none;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:900;font-size:24px;
   display:flex;align-items:center;justify-content:center;}
 .t{font-family:'Noto TC';font-weight:900;font-size:40px;line-height:1.2;}
