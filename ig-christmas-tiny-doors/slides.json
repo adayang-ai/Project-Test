@@ -13,7 +13,8 @@
     "rows": [
       ["日期", "2026/12/1（二）– 12/25（五）"],
       ["費用", "免費，自由走訪"],
-      ["小門", "16 扇聖誕小門，由在地藝術家 Mace Robertson 打造，今年有 5 扇全新設計"],
+      ["小門", "16 扇聖誕小門，由在地藝術家 Mace Robertson 打造"],
+      ["新門", "今年有 5 扇全新設計，戴聖誕帽 {hat} 的就是"],
       ["範圍", "Queen Street Mall、King George Square、Brisbane Arcade、Wintergarden、Queens Plaza、Post Office Square、MacArthur Central、Reddacliff Place、Uptown、Brisbane Quarter"],
       ["地圖", "到 Queen Street Mall 遊客中心拿紙本尋寶地圖，或上 Visit Brisbane 官網看電子版"]
     ]
@@ -47,6 +48,7 @@
       "name": "尖拱雙開木門",
       "location": "Brisbane CBD",
       "photo": "assets/door-04.jpg",
+      "new": true,
       "fix": {"rotate": -0.4, "keystone": 0, "bbox": [383, 706, 1159, 1653]},
       "desc": "像教堂一樣的尖拱石框，配上兩扇深色木門和金色門環。拱頂掛著一圈綴滿紅色果子的綠色彩帶，古典又有聖誕氣氛。",
       "hint": "兩個門環，其中一個掛了小裝飾"
@@ -138,6 +140,7 @@
       "name": "澳洲野花小門",
       "location": "Brisbane CBD",
       "photo": "assets/door-15.jpg",
+      "new": true,
       "fix": {"rotate": -1.6, "keystone": 0.25, "bbox": [232, 655, 1275, 1679]},
       "desc": "白色門框和扇形門楣，配上一扇天藍色的門，四周手繪了一整圈像瓦拉塔、佛塔樹、蘭花這類澳洲原生花，色彩超繽紛。",
       "hint": "數數看有幾種花"

@@ -76,11 +76,13 @@ body{background:var(--green) url('${fileUrl(o.bgPhoto)}') center/cover;}
 body::before{content:'';position:absolute;inset:0;background:rgba(10,48,37,.9);}
 .wrap{position:absolute;inset:96px 80px 80px;}
 h2{margin-top:30px;font-family:'Noto TC';font-weight:900;font-size:104px;line-height:1.1;}
-.rows{margin-top:70px;display:flex;flex-direction:column;gap:50px;}
+.rows{margin-top:56px;display:flex;flex-direction:column;gap:34px;}
 .row{display:flex;gap:30px;align-items:flex-start;}
 .k{flex:none;width:118px;text-align:center;background:var(--yellow);color:var(--ink);font-family:'Noto TC';font-weight:900;
   font-size:30px;padding:10px 0;border-radius:14px;letter-spacing:4px;}
-.v{font-family:'Montserrat','Noto TC';font-weight:700;font-size:37px;line-height:1.5;color:#F4F1EA;}
+.ihat{display:inline-block;width:48px;height:42px;vertical-align:-6px;}
+.ihat .hat{width:100%;height:100%;filter:drop-shadow(0 0 2px #fff);}
+.v{font-family:'Montserrat','Noto TC';font-weight:700;font-size:35px;line-height:1.48;color:#F4F1EA;}
 .foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;
   font-weight:800;font-size:26px;letter-spacing:3px;color:rgba(255,255,255,.6);}
 </style>
@@ -88,7 +90,7 @@ h2{margin-top:30px;font-family:'Noto TC';font-weight:900;font-size:104px;line-he
 <div class="wrap">
   <div class="pin">${PIN}${esc(e.area)}</div>
   <h2>${esc(o.heading)}</h2>
-  <div class="rows">${o.rows.map(([k, v]) => `<div class="row"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>
+  <div class="rows">${o.rows.map(([k, v]) => `<div class="row"><div class="k">${esc(k)}</div><div class="v">${esc(v).replace('{hat}', `<span class="ihat">${HAT}</span>`)}</div></div>`).join('')}</div>
   <div class="foot"><span>CHRISTMAS TINY DOORS</span><span>往右滑看小門 →</span></div>
 </div>`;
 
