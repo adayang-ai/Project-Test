@@ -37,6 +37,28 @@ body{font-family:'Montserrat','Noto TC',sans-serif;color:#fff;background:var(--i
 const PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>`;
 const TREE = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2 3.2h-1.2l3 4.3h-1.6l3.6 5h-2l4 5.5H4.2l4-5.5h-2l3.6-5H8.2l3-4.3H10z"/><rect x="10.6" y="19" width="2.8" height="4" rx=".6"/></svg>`;
 
+// collage cover: headline on top, a 3x3 grid of dinners below
+const gridCover = (c) => `
+<style>
+.wrap{position:absolute;left:72px;right:72px;top:72px;}
+.eyebrow{margin-top:26px;font-weight:800;font-size:28px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.75);}
+h1{margin-top:4px;font-family:'Noto TC';font-weight:900;font-size:92px;line-height:1.16;letter-spacing:2px;}
+h1 span{display:block;}
+h1 em{font-style:normal;color:var(--yellow);}
+.formula{margin-top:24px;display:flex;align-items:center;gap:14px;font-family:'Noto TC';font-weight:900;font-size:32px;}
+.formula .p{background:var(--cream);color:var(--ink);padding:10px 22px;border-radius:999px;}
+.formula .plus{color:var(--yellow);font-family:'Montserrat';font-size:38px;}
+.grid{position:absolute;left:40px;right:40px;bottom:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.grid div{height:278px;border-radius:22px;background-repeat:no-repeat;}
+</style>
+<div class="wrap">
+  <div class="pin">${PIN}${esc(c.area)}</div>
+  <div class="eyebrow">${esc(c.eyebrow)}</div>
+  <h1>${c.title.map((t) => `<span>${t.split('*').map((x, k) => k % 2 ? `<em>${esc(x)}</em>` : esc(x)).join('')}</span>`).join('')}</h1>
+  <div class="formula">${c.formula.map((f) => `<span class="p">${esc(f)}</span>`).join('<span class="plus">+</span>')}</div>
+</div>
+<div class="grid">${c.grid.map(([p, pos, zoom]) => `<div style="background-image:url('${url(p)}');background-position:${pos};background-size:${zoom}% auto"></div>`).join('')}</div>`;
+
 const cover = (c) => `
 <style>
 .bg{position:absolute;inset:0;background:url('${url(c.photo)}') ${c.pos}/cover;}
@@ -150,7 +172,7 @@ h2 b{display:block;font-family:'Montserrat';font-size:170px;line-height:1.05;col
 (async () => {
   // the route slide shows unless "route": false; the closing slide only when "outro" is present
   const parts = [
-    ['cover', cover(data.cover)],
+    ['cover', data.cover.grid ? gridCover(data.cover) : cover(data.cover)],
     ...(data.route === false ? [] : [['route', route(data.stops)]]),
     ...data.stops.map((s, i) => [`stop-${s.id}`, stop(s, i)]),
     ...(data.outro ? [['outro', outro(data.outro)]] : []),

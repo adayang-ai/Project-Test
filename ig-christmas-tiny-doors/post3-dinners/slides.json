@@ -2,15 +2,64 @@
   "label": "DINNER",
   "route": false,
   "cover": {
-    "photo": "assets/IMG_1472.jpg",
-    "pos": "50% 50%",
     "area": "Brisbane",
     "eyebrow": "Dinner for one",
     "title": [
-      "布里斯本",
-      "一個人的晚餐"
+      "一個人住，",
+      "也要*好好吃飯*"
     ],
-    "sub": "在家自己煮的日常"
+    "formula": [
+      "🥚 蛋白質",
+      "🍜 澱粉",
+      "🥦 青菜"
+    ],
+    "grid": [
+      [
+        "assets/IMG_1472.jpg",
+        "50% 62%",
+        150
+      ],
+      [
+        "assets/IMG_1446.jpg",
+        "60% 82%",
+        170
+      ],
+      [
+        "assets/IMG_1186.jpg",
+        "52% 70%",
+        150
+      ],
+      [
+        "assets/IMG_1387.jpg",
+        "45% 72%",
+        160
+      ],
+      [
+        "assets/IMG_1537.jpg",
+        "45% 80%",
+        170
+      ],
+      [
+        "assets/IMG_1221.jpg",
+        "45% 72%",
+        150
+      ],
+      [
+        "assets/IMG_1184.jpg",
+        "50% 52%",
+        112
+      ],
+      [
+        "assets/IMG_1367.jpg",
+        "45% 62%",
+        130
+      ],
+      [
+        "assets/IMG_1722.jpg",
+        "55% 82%",
+        170
+      ]
+    ]
   },
   "stops": [
     {
