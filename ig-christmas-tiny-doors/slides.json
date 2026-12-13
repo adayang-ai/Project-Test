@@ -55,6 +55,7 @@
       "name": "黃色內陸小屋",
       "location": "Brisbane Quarter · 300 George St",
       "photo": "assets/door-05.jpg",
+      "new": true,
       "fix": {"rotate": -0.95, "keystone": 0, "bbox": [257, 696, 1310, 1663]},
       "desc": "生鏽的波浪鐵皮屋頂、黃色木板牆、紗門和木頭門廊，是很道地的澳洲內陸小屋。柱子上纏著綠色彩帶、紅緞帶和金鈴鐺。",
       "hint": "梵谷星夜門也在同一區"
@@ -63,6 +64,7 @@
       "name": "梵谷星夜小門",
       "location": "Brisbane Quarter · 300 George St",
       "photo": "assets/door-06.jpg",
+      "new": true,
       "fix": {"rotate": 1.0, "keystone": 1.2, "bbox": [282, 474, 1245, 1819]},
       "desc": "整扇門畫成梵谷的星夜風格：漩渦狀的星空、起伏的山丘和白色小屋，門邊還有一棵頂著金色星星的聖誕樹。",
       "hint": "黃色內陸小屋就在附近"
@@ -95,6 +97,7 @@
       "name": "蒸汽龐克傳送門",
       "location": "Brisbane CBD",
       "photo": "assets/door-10.jpg",
+      "new": true,
       "fix": {"rotate": 0, "keystone": 1.7, "bbox": [217, 837, 1255, 1628]},
       "desc": "滿是鉚釘的銅色金屬門，接著銅管、壓力錶和黃銅舷窗，角落的牌子寫著「PORTAL 52」，連傳送門也掛上了聖誕彩帶。",
       "hint": "找找寫著 PORTAL 52 的牌子"
