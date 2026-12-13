@@ -1,0 +1,53 @@
+{
+  "_說明": "每扇門一筆資料。有照片就填 photo（放在 assets/ 資料夾），沒有就填 illustration（cottage / vangogh），或兩者都不填會用簡單的門圖示。改完執行 node build.js 重新出圖。",
+  "event": {
+    "area": "Brisbane CBD",
+    "eyebrow": "Christmas Tiny Doors 2026",
+    "title": ["布里斯本", "聖誕小門"],
+    "dates": "12/1（二）– 12/25（五）· 16 扇小門等你找",
+    "price": "免費參加"
+  },
+  "overview": {
+    "heading": "活動怎麼玩？",
+    "rows": [
+      ["日期", "2026/12/1（二）– 12/25（五）"],
+      ["費用", "免費，自由走訪"],
+      ["小門", "16 扇聖誕小門，由在地藝術家 Mace Robertson 打造，今年有 5 扇全新設計"],
+      ["範圍", "Queen Street Mall、King George Square、Brisbane Arcade、Wintergarden、Queens Plaza、Post Office Square、MacArthur Central、Reddacliff Place、Uptown、Brisbane Quarter"],
+      ["地圖", "到 Queen Street Mall 遊客中心拿紙本尋寶地圖，或上 Visit Brisbane 官網看電子版"]
+    ]
+  },
+  "doors": [
+    {
+      "name": "紅點蘑菇小屋",
+      "location": "巨型紅色聖誕球花台下",
+      "photo": "assets/mushroom.jpg",
+      "desc": "紅底白點的蘑菇屋頂開了一扇小圓窗，下面是一扇拱形木門，看起來就像童話裡小精靈的家。它就躲在一排閃亮的巨型紅色聖誕球下面，花台垂下來的藤蔓剛好替它掛上一層門簾。",
+      "hint": "記得低頭看！小門都藏在腳邊高度"
+    },
+    {
+      "name": "黃色內陸小屋",
+      "location": "Brisbane Quarter · 300 George St",
+      "illustration": "cottage",
+      "desc": "鮮黃色的澳洲內陸風小屋，配上一扇有框的小窗，很有南半球夏日聖誕的味道。Brisbane Quarter 藏著這條路線的最後兩扇門，走到這裡就快收集完了！",
+      "hint": "跟梵谷風小門在同一區，一次收兩扇"
+    },
+    {
+      "name": "梵谷風小門",
+      "location": "Brisbane Quarter · 300 George St",
+      "illustration": "vangogh",
+      "desc": "靈感來自荷蘭畫家梵谷（Vincent van Gogh），把名畫的筆觸搬到迷你小門上，是整條路線上很有藝術氣息的一扇。拍照時蹲低一點，才拍得到畫面裡的細節。",
+      "hint": "黃色小屋找到了嗎？它就在附近"
+    }
+  ],
+  "outro": {
+    "heading": ["16 扇", "你找到幾扇了？"],
+    "tips": [
+      "先拿地圖再出發，照著路線走最省力",
+      "低頭看看牆角、花台旁，小門都很低調",
+      "每找到一扇就拍一張，收集 16 扇超有成就感",
+      "穿雙好走的鞋，16 扇分散在整個市中心"
+    ],
+    "cta": "收藏這篇 ✦ 標記要一起去找門的朋友"
+  }
+}
