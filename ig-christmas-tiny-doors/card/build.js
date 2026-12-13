@@ -55,13 +55,13 @@ const inside = (c) => `
 <style>
 body{background:var(--cream);color:#2A2A2A;}
 .border{border-color:var(--red);opacity:.55;}
-.wrap{position:absolute;left:180px;right:180px;top:360px;}
+.wrap{position:absolute;left:170px;right:170px;top:330px;}
 .star{text-align:center;color:var(--red);font-size:64px;line-height:1;}
 h2{margin-top:36px;text-align:center;font-family:'Script';font-weight:700;font-size:150px;line-height:1;color:var(--red);}
 .rule{margin:54px auto 60px;width:140px;height:3px;background:var(--green);opacity:.6;}
-p{font-family:'Playfair';font-style:italic;font-weight:500;font-size:53px;line-height:1.55;text-align:center;color:#2E2E2E;}
-p+p{margin-top:46px;}
-.sign{position:absolute;right:220px;bottom:260px;text-align:right;}
+p{font-family:'Playfair';font-style:italic;font-weight:500;font-size:50px;line-height:1.5;text-align:center;color:#2E2E2E;}
+p+p{margin-top:36px;}
+.sign{margin-top:70px;padding-right:40px;text-align:right;}
 .sign .so{font-family:'Playfair';font-style:italic;font-weight:500;font-size:48px;}
 .sign .nm{margin-top:6px;font-family:'Script';font-weight:700;font-size:120px;line-height:1;color:var(--green);}
 .holly{position:absolute;left:0;right:0;bottom:120px;text-align:center;font-family:'Montserrat';font-weight:800;font-size:26px;letter-spacing:8px;color:var(--green);opacity:.55;}
@@ -71,9 +71,9 @@ p+p{margin-top:46px;}
   <div class="star">✦</div>
   <h2>${esc(c.greeting)}</h2>
   <div class="rule"></div>
-  ${c.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('')}
+  ${c.paragraphs.map((t) => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('')}
+  <div class="sign"><div class="so">${esc(c.signoff)}</div><div class="nm">${esc(c.name)}</div></div>
 </div>
-<div class="sign"><div class="so">${esc(c.signoff)}</div><div class="nm">${esc(c.name)}</div></div>
 <div class="holly">BRISBANE · 2026</div>`;
 
 // local fonts and photos only load from a file:// page, so render through a temp file
