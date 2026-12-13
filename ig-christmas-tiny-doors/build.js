@@ -109,17 +109,12 @@ h2{font-family:'Noto TC';font-weight:900;font-size:84px;line-height:1.1;letter-s
 .desc{margin-top:18px;font-family:'Noto TC';font-weight:500;font-size:31px;line-height:1.58;color:#EDEAE3;}
 .hint{margin-top:24px;display:inline-flex;align-items:center;gap:12px;border:3px solid var(--yellow);color:var(--yellow);
   font-family:'Noto TC';font-weight:700;font-size:27px;padding:10px 24px;border-radius:999px;}
-.scale{position:absolute;right:44px;top:900px;width:290px;background:#fff;padding:14px 14px 0;border-radius:6px;transform:rotate(3deg);
-  box-shadow:0 14px 34px rgba(0,0,0,.55);}
-.scale .ph{width:262px;height:250px;background-size:cover;background-position:center;}
-.scale p{font-family:'Noto TC';font-weight:900;font-size:24px;color:var(--ink);text-align:center;padding:10px 0 12px;}
 </style>
 ${visual(d)}
 <div class="topfade"></div><div class="botfade"></div>
-${d.scale ? `<div class="scale"><div class="ph" style="background-image:url('${fileUrl(d.scale.photo)}')"></div><p>${esc(d.scale.caption)}</p></div>` : ''}
 <div class="head shadow"><div class="pin">${PIN}${esc(d.location)}</div>
   <div class="num" style="text-shadow:none">DOOR <b>${String(i + 1).padStart(2, '0')}</b></div></div>
-<div class="text"${d.scale ? ' style="right:400px"' : ''}>
+<div class="text">
   <div class="titlerow"><h2 class="shadow">${esc(d.name)}</h2>${d.new ? NEW_BADGE : ''}</div>
   <p class="desc">${esc(d.desc)}</p>
   ${d.hint ? `<div class="hint">✏️ ${esc(d.hint)}</div>` : ''}
