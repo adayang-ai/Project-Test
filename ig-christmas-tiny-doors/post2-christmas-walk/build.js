@@ -98,6 +98,9 @@ h2{font-family:'Noto TC';font-weight:900;font-size:80px;line-height:1.1;letter-s
 .desc{margin-top:16px;font-family:'Noto TC';font-weight:500;font-size:31px;line-height:1.56;color:#EDEAE3;}
 .hint{margin-top:22px;display:inline-flex;align-items:center;gap:12px;border:3px solid var(--yellow);color:var(--yellow);
   font-family:'Montserrat','Noto TC';font-weight:700;font-size:27px;padding:10px 24px;border-radius:999px;}
+.mark{position:absolute;border:8px solid var(--yellow);border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.25),0 6px 20px rgba(0,0,0,.4);}
+.marklabel{position:absolute;background:var(--yellow);color:var(--ink);font-family:'Noto TC';font-weight:900;font-size:32px;
+  padding:10px 26px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.45);white-space:nowrap;}
 .inset{position:absolute;right:70px;top:610px;width:330px;background:#fff;padding:14px 14px 0;border-radius:6px;transform:rotate(3deg);
   box-shadow:0 14px 34px rgba(0,0,0,.5);}
 .inset .ph{width:302px;height:302px;background-repeat:no-repeat;}
@@ -107,6 +110,7 @@ h2{font-family:'Noto TC';font-weight:900;font-size:80px;line-height:1.1;letter-s
 <div class="topfade"></div><div class="botfade"></div>
 <div class="head shadow"><div class="pin">${PIN}${esc(s.location)}</div>
   <div class="num" style="text-shadow:none">STOP <b>${nn(i + 1)}</b></div></div>
+${s.mark ? `<div class="mark" style="left:${s.mark.x - s.mark.r}px;top:${s.mark.y - s.mark.r}px;width:${2 * s.mark.r}px;height:${2 * s.mark.r}px"></div><div class="marklabel" style="left:${s.mark.lx}px;top:${s.mark.ly}px">${esc(s.mark.label)}</div>` : ''}
 ${s.inset ? `<div class="inset"><div class="ph" style="background-image:url('${url(s.inset.photo)}');background-size:${s.inset.zoom}% auto;background-position:${s.inset.pos}"></div><p>${esc(s.inset.caption)}</p></div>` : ''}
 <div class="text">
   <div class="titlerow"><h2 class="shadow">${esc(s.title)}</h2>${s.tree ? `<span class="tag">${TREE}聖誕樹</span>` : ''}</div>

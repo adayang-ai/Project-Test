@@ -115,6 +115,23 @@
       "hint": "今天看到最大的一棵"
     },
     {
+      "id": "kangaroo",
+      "photo": "assets/door16-statue.jpg",
+      "pos": "50% 0%",
+      "location": "King George Square",
+      "title": "袋鼠銅像",
+      "desc": "King George Square 的大型銅像底座旁，站著兩隻袋鼠銅像。仔細看牆角，還藏著一扇雙門小屋，就是今年的聖誕小門之一。",
+      "hint": "看得出來小門有多小嗎？",
+      "mark": {
+        "x": 222,
+        "y": 887,
+        "r": 92,
+        "lx": 96,
+        "ly": 720,
+        "label": "小門在這裡！"
+      }
+    },
+    {
       "id": "church",
       "photo": "assets/church.jpg",
       "pos": "50% 25%",
