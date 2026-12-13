@@ -55,7 +55,7 @@ h1 span{display:block;}
   <div class="eyebrow">${esc(c.eyebrow)}</div>
   <h1>${c.title.map((t) => `<span>${esc(t)}</span>`).join('')}</h1>
   <div class="sub">${esc(c.sub)}</div>
-  <div class="pill">${esc(c.pill)}</div>
+  ${c.pill ? `<div class="pill">${esc(c.pill)}</div>` : ''}
 </div>`;
 
 const route = (stops) => `
