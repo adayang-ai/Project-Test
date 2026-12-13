@@ -144,12 +144,14 @@ h2 b{display:block;font-family:'Montserrat';font-size:170px;line-height:1.05;col
 </div>`;
 
 (async () => {
-  const slides = [
-    ['01-cover', cover(data.cover)],
-    ['02-route', route(data.stops)],
-    ...data.stops.map((s, i) => [`${nn(i + 3)}-stop-${s.id}`, stop(s, i)]),
-    [`${nn(data.stops.length + 3)}-outro`, outro(data.outro)],
+  // the route slide shows unless "route": false; the closing slide only when "outro" is present
+  const parts = [
+    ['cover', cover(data.cover)],
+    ...(data.route === false ? [] : [['route', route(data.stops)]]),
+    ...data.stops.map((s, i) => [`stop-${s.id}`, stop(s, i)]),
+    ...(data.outro ? [['outro', outro(data.outro)]] : []),
   ];
+  const slides = parts.map(([n, body], i) => [`${nn(i + 1)}-${n}`, body]);
   const outDir = path.join(HERE, 'output');
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir);

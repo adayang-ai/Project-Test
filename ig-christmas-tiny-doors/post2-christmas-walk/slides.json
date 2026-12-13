@@ -95,7 +95,8 @@
       "hint": "Albert Street Uniting Church"
     }
   ],
-  "outro": {
+  "route": false,
+  "outro_unused": {
     "heading": [
       "今天走了",
       "11,248",
