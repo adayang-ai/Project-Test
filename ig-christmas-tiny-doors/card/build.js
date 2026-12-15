@@ -1,14 +1,17 @@
 // English Christmas card (5 x 7 in) made from the 16 tiny door photos.
 // Writes output/front.png and output/inside.png (1500 x 2100 = 5 x 7 in at 300 dpi);
 // make_pdf.py then puts them into output/christmas-card.pdf for printing.
-// Usage (from ig-christmas-tiny-doors/): NODE_PATH=$(npm root -g) node card/build.js
+// Usage (from ig-christmas-tiny-doors/): NODE_PATH=$(npm root -g) node card/build.js [card-department.json]
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
 const HERE = __dirname;
 const ROOT = path.join(HERE, '..');
-const card = JSON.parse(fs.readFileSync(path.join(HERE, 'card.json'), 'utf8'));
+// optional argument: another wording file, e.g. card-department.json -> output/department/
+const cardFile = process.argv[2] || 'card.json';
+const card = JSON.parse(fs.readFileSync(path.join(HERE, cardFile), 'utf8'));
+const OUT = path.join(HERE, 'output', cardFile === 'card.json' ? '' : cardFile.replace(/^card-|\.json$/g, ''));
 const doors = JSON.parse(fs.readFileSync(path.join(ROOT, 'slides.json'), 'utf8')).doors;
 const W = 1500, H = 2100;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -78,7 +81,7 @@ p+p{margin-top:36px;}
 
 // local fonts and photos only load from a file:// page, so render through a temp file
 const load = async (page, html) => {
-  const tmp = path.join(HERE, 'output', '.page.html');
+  const tmp = path.join(OUT, '.page.html');
   fs.writeFileSync(tmp, html);
   await page.goto('file://' + tmp);
   await page.evaluate(() => document.fonts.ready);
@@ -87,7 +90,7 @@ const load = async (page, html) => {
 };
 
 (async () => {
-  const out = path.join(HERE, 'output');
+  const out = OUT;
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });

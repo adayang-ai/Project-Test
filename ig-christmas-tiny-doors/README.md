@@ -36,4 +36,6 @@ Upload set: `ig-upload/post3/` (14 slides, caption, and the graded photos on the
 ```bash
 NODE_PATH=$(npm root -g) node card/build.js   # output/front.png, output/inside.png (300 dpi)
 python3 card/make_pdf.py                       # output/christmas-card.pdf, 2 pages, for printing
+# department version (thanks for the three weeks): card-department.json -> output/department/
+NODE_PATH=$(npm root -g) node card/build.js card-department.json && python3 card/make_pdf.py department
 ```

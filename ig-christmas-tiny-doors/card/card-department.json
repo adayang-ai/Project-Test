@@ -1,0 +1,19 @@
+{
+  "front": {
+    "eyebrow": "Brisbane · Christmas 2026",
+    "script": "Merry",
+    "title": "Christmas",
+    "footer": "All 16 Christmas Tiny Doors, found in the Brisbane CBD"
+  },
+  "inside": {
+    "greeting": "Merry Christmas!",
+    "paragraphs": [
+      "Thank you all for the warm welcome and all your help over the past three weeks. It was a short visit, but you made me feel right at home.",
+      "In my spare time, I went on a little treasure hunt around the CBD and found all 16 of Brisbane’s Christmas Tiny Doors!",
+      "I’m looking forward to\nworking with you again next year!",
+      "Wishing you and your loved ones a joyful Christmas and a happy New Year!"
+    ],
+    "signoff": "Warm wishes,",
+    "name": "Ada"
+  }
+}
